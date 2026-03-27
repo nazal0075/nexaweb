@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NexaWeb — Cards</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:#e8e8e8;padding:20px;display:flex;flex-direction:column;align-items:center;gap:20px;}
+
+/* ═══ AD CARD ═══ */
+.ad{width:100%;max-width:480px;background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 8px 40px rgba(0,0,0,.15);}
+
+.ad-hero{
+  background:linear-gradient(135deg,#0a0a1a,#1a0a3e,#0d1a4e);
+  padding:28px 24px 24px;position:relative;overflow:hidden;
+}
+.ad-hero::before{content:'';position:absolute;right:-50px;top:-50px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,#7c3aed22,transparent);}
+.ad-hero::after{content:'';position:absolute;left:-30px;bottom:-40px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,#3b82f622,transparent);}
+
+.brand-row{display:flex;align-items:center;gap:12px;margin-bottom:20px;position:relative;z-index:1;}
+.brand-icon{
+  width:50px;height:50px;border-radius:14px;
+  background:linear-gradient(135deg,#7c3aed,#4f46e5);
+  display:flex;align-items:center;justify-content:center;font-size:1.4rem;
+  box-shadow:0 4px 16px rgba(124,58,237,.5);
+}
+.brand-name{font-family:'Syne',sans-serif;font-size:1.6rem;font-weight:800;color:#fff;letter-spacing:-.02em;line-height:1;}
+.brand-sub{font-size:.7rem;color:rgba(255,255,255,.45);margin-top:3px;letter-spacing:.04em;}
+
+.ad-headline{position:relative;z-index:1;margin-bottom:16px;}
+.ad-headline h2{font-size:1.4rem;font-weight:800;color:#fff;line-height:1.3;margin-bottom:6px;}
+.ad-headline h2 span{color:#a78bfa;}
+.ad-headline p{font-size:.78rem;color:rgba(255,255,255,.55);line-height:1.6;}
+
+.service-pills{display:flex;gap:7px;flex-wrap:wrap;position:relative;z-index:1;}
+.sp{padding:5px 12px;border-radius:20px;font-size:.72rem;font-weight:700;border:1px solid;}
+.sp-purple{background:rgba(124,58,237,.2);color:#c4b5fd;border-color:rgba(124,58,237,.3);}
+.sp-blue{background:rgba(59,130,246,.2);color:#93c5fd;border-color:rgba(59,130,246,.3);}
+.sp-green{background:rgba(34,197,94,.15);color:#86efac;border-color:rgba(34,197,94,.25);}
+
+/* WHAT WE BUILD */
+.ad-services{padding:18px 24px;border-bottom:1px solid #f3f4f6;}
+.section-lbl{font-size:.62rem;font-weight:700;color:#9ca3af;text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px;}
+.service-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.svc{background:#f8fafc;border-radius:10px;padding:10px 12px;border:1px solid #e2e8f0;}
+.svc-icon{font-size:1rem;margin-bottom:4px;}
+.svc-name{font-size:.76rem;font-weight:700;color:#0a0a1a;margin-bottom:2px;}
+.svc-desc{font-size:.66rem;color:#94a3b8;line-height:1.4;}
+
+/* PRICE */
+.ad-price{
+  background:linear-gradient(135deg,#4c1d95,#1e40af);
+  padding:16px 24px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.p-num{font-family:'Syne',sans-serif;font-size:1.7rem;font-weight:800;color:#fff;line-height:1;}
+.p-unit{font-size:.68rem;color:rgba(255,255,255,.6);margin-top:2px;}
+.p-right{text-align:right;}
+.p-badge{display:block;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.2);border-radius:20px;padding:3px 10px;font-size:.68rem;color:#fff;font-weight:700;margin-bottom:5px;}
+.p-note{font-size:.66rem;color:rgba(255,255,255,.55);}
+
+/* WHY US */
+.ad-why{padding:16px 24px;border-bottom:1px solid #f3f4f6;}
+.why-row{display:flex;gap:9px;margin-bottom:8px;align-items:flex-start;}
+.why-dot{width:6px;height:6px;border-radius:50%;background:#7c3aed;flex-shrink:0;margin-top:5px;}
+.why-txt{font-size:.76rem;color:#374151;line-height:1.5;}
+.why-txt strong{color:#0a0a1a;}
+
+/* SAMPLE */
+.ad-sample{padding:14px 24px;background:#faf5ff;border-bottom:1px solid #f3f4f6;}
+.sample-inner{background:#fff;border:1px dashed #c4b5fd;border-radius:10px;padding:10px 14px;display:flex;align-items:center;gap:10px;}
+.sample-icon{font-size:1.2rem;flex-shrink:0;}
+.sample-txt strong{font-size:.78rem;color:#0a0a1a;display:block;}
+.sample-txt span{font-size:.68rem;color:#7c3aed;}
+
+/* CONTACT */
+.ad-contact{padding:14px 24px;}
+.crow{display:flex;align-items:center;gap:10px;margin-bottom:9px;}
+.cicon{width:32px;height:32px;border-radius:9px;background:#f5f3ff;display:flex;align-items:center;justify-content:center;font-size:.9rem;flex-shrink:0;}
+.cval{font-size:.78rem;font-weight:700;color:#0a0a1a;}
+.csub{font-size:.62rem;color:#9ca3af;margin-top:1px;}
+
+/* FOOTER */
+.ad-footer{background:#0a0a1a;padding:10px 24px;display:flex;justify-content:space-between;align-items:center;}
+.af-l{font-size:.64rem;color:rgba(255,255,255,.35);}
+.af-r{font-size:.64rem;font-weight:700;color:#a78bfa;}
+
+/* ═══ BUSINESS CARD ═══ */
+.bc-wrap{width:100%;max-width:360px;}
+.bc-lbl{font-size:.7rem;font-weight:700;color:#666;text-align:center;margin-bottom:8px;text-transform:uppercase;letter-spacing:.08em;}
+.bcard{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,.1);}
+
+.bc-top{background:linear-gradient(135deg,#0a0a1a,#1a0a3e);padding:16px 18px 14px;}
+.bc-brand{display:flex;align-items:center;gap:9px;margin-bottom:11px;}
+.bc-ico{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,#7c3aed,#4f46e5);display:flex;align-items:center;justify-content:center;font-size:1.1rem;}
+.bc-nm{font-family:'Syne',sans-serif;font-size:1.2rem;font-weight:800;color:#fff;}
+.bc-st{font-size:.62rem;color:rgba(255,255,255,.45);margin-top:2px;}
+.bc-tutors{display:flex;gap:6px;}
+.bc-pill{display:flex;align-items:center;gap:5px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.12);border-radius:13px;padding:3px 9px;}
+.bc-av{width:17px;height:17px;border-radius:50%;font-size:.52rem;font-weight:800;display:flex;align-items:center;justify-content:center;}
+.bc-av-n{background:#7c3aed;color:#fff;}
+.bc-av-a{background:#3b82f6;color:#fff;}
+.bc-pname{font-size:.62rem;font-weight:700;color:#fff;}
+.bc-page{font-size:.54rem;color:rgba(255,255,255,.4);}
+
+.bc-body{padding:13px 16px;}
+.bc-svcs{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:9px;}
+.bc-sv{padding:3px 8px;border-radius:5px;font-size:.64rem;font-weight:700;}
+.sv-p{background:#f5f3ff;color:#7c3aed;border:1px solid #ede9fe;}
+.sv-b{background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe;}
+.sv-g{background:#f0fdf4;color:#15803d;border:1px solid #bbf7d0;}
+
+.bc-price-row{background:linear-gradient(135deg,#4c1d95,#1e40af);border-radius:10px;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;}
+.bc-pn{font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:800;color:#fff;line-height:1;}
+.bc-pu{font-size:.58rem;color:rgba(255,255,255,.5);margin-top:1px;}
+.bc-pr{text-align:right;}
+.bc-pr span:first-child{display:block;font-size:.6rem;color:rgba(255,255,255,.65);background:rgba(255,255,255,.1);border-radius:8px;padding:2px 7px;margin-bottom:3px;}
+.bc-pr span:last-child{font-size:.6rem;color:#86efac;font-weight:700;}
+
+.bc-contacts{display:flex;gap:5px;}
+.bc-ct{flex:1;display:flex;align-items:center;gap:6px;background:#f8fafc;border-radius:7px;padding:7px 8px;border:1px solid #e2e8f0;}
+.bc-ct-ico{font-size:.8rem;flex-shrink:0;}
+.bc-ct-v{font-size:.66rem;font-weight:700;color:#0a0a1a;}
+.bc-ct-s{font-size:.56rem;color:#9ca3af;margin-top:1px;}
+
+/* ACTIONS */
+.actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;}
+.abtn{padding:10px 20px;border-radius:10px;border:none;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;font-size:.78rem;font-weight:700;transition:all .2s;}
+.abtn:hover{transform:translateY(-2px);}
+.abtn-p{background:linear-gradient(135deg,#0a0a1a,#1a0a3e);color:#fff;}
+.abtn-w{background:#25D366;color:#fff;}
+.hint{font-size:.64rem;color:#888;text-align:center;}
+
+@media print{body{background:#fff;padding:0;}.actions,.hint{display:none;}.ad,.bcard{box-shadow:none;}}
+</style>
+</head>
+<body>
+
+<!-- ═══ ADVERTISEMENT CARD ═══ -->
+<div class="ad" id="ad-card">
+  <div class="ad-hero">
+    <div class="brand-row">
+      <div class="brand-icon">⚡</div>
+      <div>
+        <div class="brand-name">NexaWeb</div>
+        <div class="brand-sub">Web Design & Development · Ajman, UAE</div>
+      </div>
+    </div>
+    <div class="ad-headline">
+      <h2>Your business deserves<br>a <span>professional website.</span></h2>
+      <p>We build fast, beautiful websites for local businesses in Ajman. Affordable. Professional. Delivered fast.</p>
+    </div>
+    <div class="service-pills">
+      <span class="sp sp-purple">⚡ Fast Delivery</span>
+      <span class="sp sp-blue">💎 Professional Design</span>
+      <span class="sp sp-green">✅ Affordable Price</span>
+    </div>
+  </div>
+
+  <div class="ad-services">
+    <div class="section-lbl">What we build</div>
+    <div class="service-grid">
+      <div class="svc"><div class="svc-icon">🍕</div><div class="svc-name">Restaurant Sites</div><div class="svc-desc">Menu, location, booking & more</div></div>
+      <div class="svc"><div class="svc-icon">💇</div><div class="svc-name">Salon & Spa</div><div class="svc-desc">Services, gallery, appointments</div></div>
+      <div class="svc"><div class="svc-icon">🛒</div><div class="svc-name">Shops & Stores</div><div class="svc-desc">Products, offers, contact</div></div>
+      <div class="svc"><div class="svc-icon">🏢</div><div class="svc-name">Any Business</div><div class="svc-desc">Custom built for your needs</div></div>
+    </div>
+  </div>
+
+  <div class="ad-price">
+    <div>
+      <div class="p-num">300 – 500</div>
+      <div class="p-unit">AED · one time payment</div>
+    </div>
+    <div class="p-right">
+      <span class="p-badge">🤝 Price negotiable</span>
+      <span class="p-note">Pay after delivery</span>
+    </div>
+  </div>
+
+  <div class="ad-why">
+    <div class="section-lbl">Why choose us</div>
+    <div class="why-row"><div class="why-dot"></div><div class="why-txt"><strong>Fast delivery</strong> — your website ready in 3–5 days</div></div>
+    <div class="why-row"><div class="why-dot"></div><div class="why-txt"><strong>Mobile friendly</strong> — looks perfect on phone and computer</div></div>
+    <div class="why-row"><div class="why-dot"></div><div class="why-txt"><strong>Local business</strong> — we are right here in Ajman, always reachable</div></div>
+    <div class="why-row"><div class="why-dot"></div><div class="why-txt"><strong>Pay after delivery</strong> — you see it first, then you pay</div></div>
+  </div>
+
+  <div class="ad-sample">
+    <div class="sample-inner">
+      <div class="sample-icon">👀</div>
+      <div class="sample-txt">
+        <strong>Want to see what your website could look like?</strong>
+        <span>Message us — we'll send you a FREE sample built for your business. No commitment.</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="ad-contact">
+    <div class="crow">
+      <div class="cicon">💬</div>
+      <div><div class="cval">0542880084</div><div class="csub">WhatsApp — quick reply guaranteed</div></div>
+    </div>
+    <div class="crow">
+      <div class="cicon">📍</div>
+      <div><div class="cval">Ajman Industrial Area 2</div><div class="csub">Near Alwan Restaurant · Emirates Star Building</div></div>
+    </div>
+  </div>
+
+  <div class="ad-footer">
+    <div class="af-l">NexaWeb · Professional Websites for Local Businesses</div>
+    <div class="af-r">Ajman, UAE ⚡</div>
+  </div>
+</div>
+
+<!-- ═══ BUSINESS CARD ═══ -->
+<div class="bc-wrap">
+  <div class="bc-lbl">Business Card</div>
+  <div class="bcard">
+    <div class="bc-top">
+      <div class="bc-brand">
+        <div class="bc-ico">⚡</div>
+        <div><div class="bc-nm">NexaWeb</div><div class="bc-st">Web Design · UAE</div></div>
+      </div>
+    </div>
+    <div class="bc-body">
+      <div class="bc-svcs">
+        <span class="bc-sv sv-p">⚡ Websites</span>
+        <span class="bc-sv sv-b">📱 Mobile Friendly</span>
+        <span class="bc-sv sv-g">✅ Pay After Delivery</span>
+      </div>
+      <div class="bc-price-row">
+        <div><div class="bc-pn">300 – 500</div><div class="bc-pu">AED · one time</div></div>
+        <div class="bc-pr">
+          <span>🤝 Negotiable</span>
+          <span>⚡ 3–5 days delivery</span>
+        </div>
+      </div>
+      <div class="bc-contacts">
+        <div class="bc-ct"><div class="bc-ct-ico">💬</div><div><div class="bc-ct-v">0542880084</div><div class="bc-ct-s">WhatsApp</div></div></div>
+        <div class="bc-ct"><div class="bc-ct-ico">📍</div><div><div class="bc-ct-v">All Over UAE</div><div class="bc-ct-s">We deliver anywhere</div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="actions">
+  <button class="abtn abtn-p" onclick="window.print()">🖨️ Print</button>
+  <button class="abtn abtn-w" onclick="shareWA()">📲 Umma Share This</button>
+</div>
+<div class="hint">Screenshot ad → Umma sends to WhatsApp groups · Print card → hand to shops</div>
+
+<script>
+function shareWA(){
+  const txt=`⚡ *NexaWeb — Professional Websites for Local Businesses*\n\n💻 We build fast, beautiful websites for shops, restaurants, salons and any business in Ajman.\n\n✅ Mobile friendly\n✅ Professional design\n✅ Pay AFTER delivery — see it first, then pay\n⚡ Ready in 3–5 days\n\n💰 *300–500 AED* (negotiable)\n\n👀 *Want to see a sample built for YOUR business?*\nMessage us and we'll send one FREE — no commitment.\n\n📲 *0542880084* (WhatsApp)\n📍 Ajman Industrial Area 2 · Near Alwan Restaurant\n\n_NexaWeb · Ajman_ ⚡`;
+  window.open('https://wa.me/?text='+encodeURIComponent(txt));
+}
+</script>
+</body>
+</html>
